@@ -853,7 +853,7 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
 
 .rios-track {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
@@ -962,7 +962,7 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
 .rio-card:hover .rio-arrow { gap: 10px; color: var(--accent-hover); }
 
 @media (max-width: 1024px) {
-  .rios-track { grid-template-columns: repeat(3, 1fr); }
+  .rios-track { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 680px) {
