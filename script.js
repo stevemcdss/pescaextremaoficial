@@ -582,3 +582,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, { passive: true });
 });
+
+(() => {
+  const carousel = document.querySelector("[data-testimonials-carousel]");
+  if (!carousel) return;
+
+  const slides = [...carousel.querySelectorAll(".testimonial-slide")];
+  const controls = carousel.querySelector(".testimonials-controls");
+  const dots = [...carousel.querySelectorAll("[data-testimonial-index]")];
+  const toggle = carousel.querySelector(".testimonials-toggle");
+  const progress = carousel.querySelector(".testimonials-progress span");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canObserve = "IntersectionObserver" in window;
+
+  let current = 0;
+  let paused = reducedMotion.matches;
+  let visible = !canObserve;
+
+  function updatePlayback() {
+    carousel.classList.toggle("is-playing", !paused && visible && !document.hidden);
+    toggle.textContent = paused ? "Reproduzir" : "Pausar";
+  }
+
+  function showSlide(index) {
+    current = index;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-current", i === index);
+      slide.setAttribute("aria-hidden", String(i !== index));
+      dots[i].setAttribute("aria-current", String(i === index));
+    });
+
+    progress.style.animationName = "none";
+    void progress.offsetWidth;
+    progress.style.removeProperty("animation-name");
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    updatePlayback();
+  });
+  progress.addEventListener("animationend", () => showSlide((current + 1) % slides.length));
+  document.addEventListener("visibilitychange", updatePlayback);
+  reducedMotion.addEventListener("change", (event) => {
+    paused = event.matches;
+    updatePlayback();
+  });
+
+  showSlide(0);
+  carousel.classList.add("is-ready");
+  controls.hidden = false;
+  updatePlayback();
+
+  if (canObserve) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: 0.15 }).observe(carousel);
+  }
+})();

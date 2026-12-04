@@ -1353,77 +1353,165 @@ main,
   scroll-margin-top: 90px;
 }
 
-.testimonials-grid {
+.testimonials-carousel {
+  margin: 36px auto 0;
+  max-width: 1080px;
+}
+
+.testimonials-carousel.is-ready {
+  overflow: hidden;
+  border: 1px solid rgba(165, 217, 245, .22);
+  border-radius: 18px;
+  background: #101e2c;
+}
+
+.testimonial-slide {
   display: grid;
-  gap: clamp(28px, 4vw, 52px);
-  margin-top: 36px;
-}
-
-.testimonial-card {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+  align-items: stretch;
   min-width: 0;
-  margin: 0;
-  padding-top: 24px;
-  border-top: 1px solid rgba(165, 217, 245, .24);
 }
 
-.testimonial-card blockquote {
-  margin: 0;
-  color: #eff3f7;
-  font-size: 1rem;
-  line-height: 1.65;
+.testimonials-track {
+  display: grid;
+  gap: 20px;
 }
 
-.testimonial-card blockquote p + p {
-  margin-top: 12px;
+.is-ready .testimonials-track {
+  gap: 0;
 }
 
-.testimonial-card figcaption strong,
-.testimonial-card figcaption span {
-  display: block;
+.is-ready .testimonial-slide {
+  grid-area: 1 / 1;
 }
 
-.testimonial-card figcaption strong {
-  color: #fff;
-}
-
-.testimonial-card figcaption span {
-  color: #c9d9e7;
-  font-size: .875rem;
-}
-
-@media (min-width: 840px) {
-  .testimonials-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .testimonial-card figcaption span {
-    min-block-size: 2lh;
-  }
-}
-
-.testimonial-card figcaption {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
+.is-ready .testimonial-slide:not(.is-current) {
+  visibility: hidden;
 }
 
 .testimonial-photo {
-  flex: 0 0 auto;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+  width: 100%;
+  height: clamp(210px, 62vw, 340px);
   object-fit: cover;
+  object-position: center 35%;
 }
 
-.testimonial-photo--isabela-trindade {
-  object-position: 55% 20%;
+.testimonial-photo--isabela-trindade { object-position: 54% 27%; }
+.testimonial-photo--eduardo-monteiro { object-position: 57% center; }
+.testimonial-photo--johnny-hoffmann { object-position: 60% center; }
+
+.testimonial-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: clamp(22px, 4vw, 50px);
 }
 
-.testimonial-photo--eduardo-monteiro {
-  object-position: 58% center;
+.testimonial-copy blockquote {
+  margin: 0;
+  color: #eff3f7;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.testimonial-copy blockquote p + p {
+  margin-top: .7em;
+}
+
+.testimonial-person {
+  padding-top: 18px;
+  border-top: 1px solid rgba(165, 217, 245, .22);
+}
+
+.testimonial-person strong,
+.testimonial-person span {
+  display: block;
+}
+
+.testimonial-person strong { color: #ffffff; }
+.testimonial-person span { color: #c9d9e7; font-size: .875rem; }
+
+.testimonials-controls:not([hidden]) {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 0 clamp(22px, 4vw, 50px) 14px;
+}
+
+.testimonials-dots { display: flex; }
+
+.testimonials-dots button,
+.testimonials-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  color: #eff3f7;
+  background: transparent;
+  cursor: pointer;
+}
+
+.testimonials-dots button {
+  display: grid;
+  place-items: center;
+  border: 0;
+}
+
+.testimonials-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 6px;
+  background: #a5b6c5;
+}
+
+.testimonials-dots button[aria-current="true"]::before {
+  width: 20px;
+  background: var(--accent);
+}
+
+.testimonials-toggle {
+  padding-inline: 12px;
+  border: 1px solid rgba(165, 217, 245, .28);
+  border-radius: 24px;
+  font: inherit;
+}
+
+.testimonials-progress {
+  display: none;
+  height: 4px;
+  background: rgba(165, 217, 245, .15);
+}
+
+.is-ready .testimonials-progress { display: block; }
+
+.testimonials-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: testimonial-progress 10s linear forwards;
+  animation-play-state: paused;
+}
+
+.testimonials-carousel.is-playing .testimonials-progress span {
+  animation-play-state: running;
+}
+
+@keyframes testimonial-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (min-width: 760px) {
+  .testimonial-slide {
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    min-height: 355px;
+  }
+
+  .testimonial-photo {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    max-height: 430px;
+  }
 }
