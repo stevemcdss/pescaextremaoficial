@@ -304,7 +304,6 @@ document.addEventListener("DOMContentLoaded", function () {
       nome: "Rio Jaguaribe",
       local: "Fortim / Aracati — CE",
       desc: "O maior e mais emblemático rio do Ceará. O encontro das suas águas com o mar gera uma rica zona de manguezais, camboas e troncos submersos. É o terreno ideal para o pincho com iscas de superfície e plugs de meia-água em busca do Robalo-Flecha (Camurim) e cardumes de Camurupins (Tarpons).",
-      tags: ["Robalo Flecha", "Camurupim (Tarpon)", "Xaréu", "Pescada"],
       // Visão satélite da foz e manguezal do Fortim:
       mapa: "https://maps.google.com/maps?q=Barra+do+Rio+Jaguaribe,Fortim,Ceara&t=k&z=13&ie=UTF8&iwloc=&output=embed",
       fotos: [
@@ -318,7 +317,6 @@ document.addEventListener("DOMContentLoaded", function () {
       nome: "Rio Piranji",
       local: "Parajuru — CE",
       desc: "Com sua foz delimitada por dunas móveis e densos manguezais preservados no litoral leste cearense, o Rio Piranji é um dos estuários mais técnicos e estratégicos da região. Suas águas abrigadas, canais de maré bem oxigenados e calhas rasas entre gamboas criam pontos perfeitos de emboscada para Robalos (Flecha e Peva) e cardumes de Camurupins (Tarpons), tornando o rio um cenário ideal para o pincho milimétrico com iscas de superfície e pequenos plugs de meia-água nas marés de vazante.",
-      tags: ["Tucunaré Azul", "Tucunaré Amarelo", "Traíra", "Apaiari"],
       // Visão satélite do Castanhão em Jaguaribara:
       mapa: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d20198.955684021592!2d-37.83142024083679!3d-4.39639386546528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7b85bdc5a9170cd%3A0xdc11bd0f3b43651a!2sFoz%20do%20rio%20Piranji!5e1!3m2!1spt-BR!2sus!4v1794985477633!5m2!1spt-BR!2sus",
       fotos: [
@@ -332,7 +330,6 @@ document.addEventListener("DOMContentLoaded", function () {
       nome: "Rio Apodi-Mossoró",
       local: "Areia Branca — RN",
       desc: "Areia Branca cresceu à margem do rio Apodi-Mossoró, onde a pesca e a produção de sal marcaram a história do povoado. Em 1878, a primeira salina local foi explorada na Serra Vermelha. Perto da foz, entre Areia Branca e Grossos, a maré percorre canais e gamboas cercados por manguezais e salinas.",
-      tags: ["Robalo Peva", "Pescada"],
       mapa: "https://maps.google.com/maps?q=Rio%20Apodi-Mossor%C3%B3%2C%20Areia%20Branca%2C%20RN%2C%20Brasil&t=k&z=13&output=embed",
       mapaLabel: "Rio Apodi-Mossoró — Areia Branca",
       fotos: ["fotos-rios/areia-branca_foto-cid-neto.jpeg"]
@@ -341,7 +338,6 @@ document.addEventListener("DOMContentLoaded", function () {
       nome: "Rio das Conchas",
       local: "Porto do Mangue — RN",
       desc: "Porto do Mangue nasceu em torno de um pequeno porto à beira do manguezal. Famílias ligadas ao trabalho marítimo se instalaram ali, e a pesca ajudou o povoado a crescer. No estuário do rio das Conchas, a maré movimenta as águas dos canais entre manguezais e salinas.",
-      tags: ["Camurim", "Xaréu"],
       mapa: "https://maps.google.com/maps?q=Rio%20das%20Conchas%2C%20Porto%20do%20Mangue%2C%20RN%2C%20Brasil&t=k&z=13&output=embed",
       mapaLabel: "Rio das Conchas — Porto do Mangue",
       fotos: ["fotos-rios/Captura de tela 2026-12-01 205701.png"]
@@ -350,7 +346,6 @@ document.addEventListener("DOMContentLoaded", function () {
       nome: "Rio Acaraú",
       local: "Acaraú — CE",
       desc: "Extenso estuário de grande produtividade biológica. Famoso pela constância das pescarias durante quase todo o ano, é destino certo para quem busca linhas esticadas com robalos de porte e belos tarpons subindo a barra.",
-      tags: ["Robalo Flecha", "Camurupim", "Caranha", "Baiacu"],
       // Visão satélite da foz do Acaraú:
       mapa: "https://maps.google.com/maps?q=Foz+do+Rio+Acarau,Acarau,Ceara&t=k&z=13&ie=UTF8&iwloc=&output=embed",
       fotos: [
@@ -367,7 +362,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const mNome = document.getElementById("m-rio-nome");
   const mLoc = document.getElementById("m-rio-loc");
   const mDesc = document.getElementById("m-rio-desc");
-  const mTags = document.getElementById("m-rio-tags");
   const mFotoPrincipal = document.getElementById("m-rio-foto-principal");
   const mThumbs = document.getElementById("m-rio-thumbs");
   const mBtnWpp = document.getElementById("m-rio-btn-wpp");
@@ -390,9 +384,6 @@ document.addEventListener("DOMContentLoaded", function () {
       mMapaTitulo.textContent = rio.mapaLabel ? "Localização no estuário" : "Ponto de Embarque & Navegação";
       mMapaLabel.textContent = rio.mapaLabel || "Estrutura de Pesca Mapeada";
     }
-
-    // Tags de peixes
-    mTags.innerHTML = rio.tags.map(tag => `<span>${tag}</span>`).join("");
 
     // Foto Principal e Miniaturas
     mFotoPrincipal.src = rio.fotos[0];
