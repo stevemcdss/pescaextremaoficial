@@ -1,3 +1,4 @@
+const pescaText = window.PescaI18n.text;
 /* JavaScript sem dependências. Compatível também com a abertura local do HTML. */
 (() => {
   "use strict";
@@ -27,20 +28,20 @@
     return valid ? `https://wa.me/${valid}?text=${encodeURIComponent(message)}` : "";
   };
   const formatDate = (date) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return "A combinar";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return pescaText("A combinar");
     const [year, month, day] = date.split("-");
     return `${day}/${month}/${year}`;
   };
   const createMessage = ({ name, packageName, date, people, species }) => {
     const lines = [
-      `Olá! Quero planejar uma pescaria no Ceará com a ${brand}.`, "",
-      `Nome: ${String(name || "").trim()}`,
-      `Experiência: ${packageName || "Ainda quero escolher"}`,
-      `Data desejada: ${formatDate(date)}`,
-      `Grupo: ${people || "A confirmar"}`
+      pescaText("Olá! Quero planejar uma pescaria no Ceará com a {brand}.", { brand }), "",
+      `${pescaText("Nome:")} ${String(name || "").trim()}`,
+      `${pescaText("Experiência:")} ${pescaText(packageName || "Ainda quero escolher")}`,
+      `${pescaText("Data desejada:")} ${formatDate(date)}`,
+      `${pescaText("Grupo:")} ${pescaText(people || "A confirmar")}`
     ];
-    if (species) lines.push(`Espécie de interesse: ${species}`);
-    lines.push("", "Pode me informar disponibilidade, valores e o que está incluso?");
+    if (species) lines.push(`${pescaText("Espécie de interesse:")} ${pescaText(species)}`);
+    lines.push("", pescaText("Pode me informar disponibilidade, valores e o que está incluso?"));
     return lines.join("\n");
   };
   // Helpers puros disponíveis para integração e verificação, sem expor dados pessoais.
@@ -48,10 +49,10 @@
   window.BravaBooking = window.PescaBooking; // Compatibilidade com a primeira versão.
 
   document.querySelectorAll("[data-brand]").forEach((el) => { el.textContent = brand; });
-  document.title = `${brand} | Pesca esportiva no Ceará`;
+  document.title = `${brand} | ${pescaText("Pesca esportiva no Ceará")}`;
   document.getElementById("current-year").textContent = String(new Date().getFullYear());
   document.querySelector('meta[property="og:title"]').content = document.title;
-  const defaultMessage = `Olá! Quero conhecer os roteiros de pesca esportiva no Ceará com a ${brand}. Pode me informar datas, valores e o que está incluso?`;
+  const defaultMessage = pescaText("Olá! Quero conhecer os roteiros de pesca esportiva no Ceará com a {brand}. Pode me informar datas, valores e o que está incluso?", { brand });
   document.querySelectorAll(".direct-whatsapp").forEach((link) => {
     if (!phone) return; // Nenhum número fictício é usado como destino.
     link.href = whatsappUrl(phone, link.dataset.whatsappMessage || defaultMessage);
@@ -74,13 +75,13 @@
   function closeMenu(returnFocus = false) {
     header.classList.remove("nav-open");
     menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Abrir menu");
+    menuButton.setAttribute("aria-label", pescaText("Abrir menu"));
     if (returnFocus) menuButton.focus();
   }
   menuButton.addEventListener("click", () => {
     const opened = header.classList.toggle("nav-open");
     menuButton.setAttribute("aria-expanded", String(opened));
-    menuButton.setAttribute("aria-label", opened ? "Fechar menu" : "Abrir menu");
+    menuButton.setAttribute("aria-label", pescaText(opened ? "Fechar menu" : "Abrir menu"));
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && header.classList.contains("nav-open")) closeMenu(true);
@@ -157,7 +158,7 @@
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      filterStatus.textContent = `${count} ${count === 1 ? "espécie exibida" : "espécies exibidas"}.`;
+      filterStatus.textContent = `${count} ${pescaText(count === 1 ? "espécie exibida" : "espécies exibidas")}.`;
     });
   });
 
@@ -259,7 +260,7 @@
       textArea.select();
       try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
     }
-    status.textContent = copied ? "Mensagem copiada. Agora é só enviar para a operação." : "Selecione a mensagem acima e copie usando o menu do seu dispositivo.";
+    status.textContent = pescaText(copied ? "Mensagem copiada. Agora é só enviar para a operação." : "Selecione a mensagem acima e copie usando o menu do seu dispositivo.");
   });
 
   if ("IntersectionObserver" in window) {
@@ -373,23 +374,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const rio = dadosRios[chave];
     if (!rio) return;
 
-    mNome.textContent = rio.nome;
+    mNome.textContent = pescaText(rio.nome);
     mLoc.textContent = rio.local;
-    mDesc.textContent = rio.desc;
+    mDesc.textContent = pescaText(rio.desc);
 
     // Atualiza o mapa via satélite do rio clicado
     if (mMapa) {
-      mMapa.title = `Mapa de ${rio.nome} em ${rio.local}`;
+      mMapa.title = pescaText("Mapa de {river} em {place}", { river: pescaText(rio.nome), place: rio.local });
       mMapa.src = rio.mapa;
-      mMapaTitulo.textContent = rio.mapaLabel ? "Localização no estuário" : "Ponto de Embarque & Navegação";
-      mMapaLabel.textContent = rio.mapaLabel || "Estrutura de Pesca Mapeada";
+      mMapaTitulo.textContent = pescaText(rio.mapaLabel ? "Localização no estuário" : "Ponto de Embarque & Navegação");
+      mMapaLabel.textContent = pescaText(rio.mapaLabel || "Estrutura de Pesca Mapeada");
     }
 
     // Foto Principal e Miniaturas
     mFotoPrincipal.src = rio.fotos[0];
     mThumbs.innerHTML = rio.fotos.map((src, idx) => `
       <div class="modal-rio-thumb-item ${idx === 0 ? 'active' : ''}" data-src="${src}">
-        <img src="${src}" alt="Foto ${rio.nome}">
+        <img src="${src}" alt="${pescaText("Foto {river}", { river: pescaText(rio.nome) })}">
       </div>
     `).join("");
 
@@ -592,7 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updatePlayback() {
     carousel.classList.toggle("is-playing", !paused && visible && !document.hidden);
-    toggle.textContent = paused ? "Reproduzir" : "Pausar";
+    toggle.textContent = pescaText(paused ? "Reproduzir" : "Pausar");
   }
 
   function showSlide(index) {
@@ -639,31 +640,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!picker) return;
 
   const summary = picker.querySelector("summary");
-  const original = picker.querySelector("button");
-  const links = picker.querySelectorAll("[data-translation]");
-  const page = new URL(window.location.href);
+  const links = picker.querySelectorAll("[data-language]");
+  links.forEach((link) => {
+    const current = link.dataset.language === window.PescaI18n.language;
+    if (current) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
 
-  if (page.protocol === "https:" || page.protocol === "http:") {
-    page.search = "";
-    links.forEach((link) => {
-      const translated = new URL("https://translate.google.com/translate");
-      translated.search = new URLSearchParams({
-        sl: "pt",
-        tl: link.dataset.translation,
-        u: page.href
-      });
-      link.href = translated.href;
+    link.addEventListener("click", (event) => {
+      if (current) {
+        event.preventDefault();
+        picker.open = false;
+        summary.focus();
+        return;
+      }
+      link.hash = window.location.hash;
     });
-  }
-
-  original.addEventListener("click", () => {
-    picker.open = false;
-    summary.focus();
   });
-  links.forEach((link) => link.addEventListener("click", () => {
-    picker.open = false;
-    summary.focus();
-  }));
+
   document.addEventListener("click", (event) => {
     if (!picker.contains(event.target)) picker.open = false;
   });
