@@ -1353,11 +1353,6 @@ main,
   scroll-margin-top: 90px;
 }
 
-.testimonials-heading p {
-  margin-top: 12px;
-  color: #9bb0c3;
-}
-
 .testimonials-grid {
   display: grid;
   gap: clamp(28px, 4vw, 52px);
@@ -1382,14 +1377,12 @@ main,
   line-height: 1.65;
 }
 
-.testimonial-card figcaption {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.testimonial-card blockquote p + p {
+  margin-top: 12px;
 }
 
 .testimonial-card figcaption strong,
-.testimonial-card figcaption div span {
+.testimonial-card figcaption span {
   display: block;
 }
 
@@ -1397,25 +1390,10 @@ main,
   color: #fff;
 }
 
-.testimonial-card figcaption div span {
+.testimonial-card figcaption span {
   color: #c9d9e7;
   font-size: .875rem;
 }
-
-.testimonial-avatar {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
-  border: 1px solid rgba(165, 217, 245, .28);
-  border-radius: 50%;
-  background-image: url("assets/retratos-depoimentos.webp");
-  background-repeat: no-repeat;
-  background-size: 300% auto;
-}
-
-.testimonial-avatar--ra { background-position: left center; }
-.testimonial-avatar--cm { background-position: center; }
-.testimonial-avatar--dp { background-position: right center; }
 
 @media (min-width: 840px) {
   .testimonials-grid {
