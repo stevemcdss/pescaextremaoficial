@@ -362,7 +362,7 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .centered>p { margin-inline: auto; max-width: 580px; }
 .packages-section h2 em { color: #ff8a3d; }
 .packages-section .section-heading>p { color: #9bb0c3; }
-.package-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; position: relative; max-width: 920px; margin: 58px auto 0; }
+.package-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; position: relative; margin-top: 58px; }
 .package-card { position: relative; display: flex; flex-direction: column; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; background: rgba(13, 27, 42, 0.85); backdrop-filter: blur(10px); padding: 29px 24px; color: #e4e9ef; min-width: 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); transition: transform .25s, border-color .25s; }
 .package-card:hover { transform: translateY(-4px); border-color: rgba(255, 98, 0, 0.4); }
 .package-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 25px; }
