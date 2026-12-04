@@ -1,4 +1,5 @@
-const pescaText = window.PescaI18n.text;
+const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
+  source.replace(/\{(\w+)\}/g, (token, key) => values[key] ?? token));
 /* JavaScript sem dependências. Compatível também com a abertura local do HTML. */
 (() => {
   "use strict";
@@ -642,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const summary = picker.querySelector("summary");
   const links = picker.querySelectorAll("[data-language]");
   links.forEach((link) => {
-    const current = link.dataset.language === window.PescaI18n.language;
+    const current = link.dataset.language === (window.PescaI18n?.language || "pt-BR");
     if (current) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
 
