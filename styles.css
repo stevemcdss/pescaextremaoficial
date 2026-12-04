@@ -1400,3 +1400,25 @@ main,
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.testimonial-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testimonial-photo {
+  flex: 0 0 auto;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-photo--isabela-trindade {
+  object-position: 55% 20%;
+}
+
+.testimonial-photo--eduardo-monteiro {
+  object-position: 58% center;
+}
