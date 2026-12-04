@@ -1347,3 +1347,46 @@ main,
 .hero-media video.is-playing {
   opacity: 1;
 }
+
+/* Depoimentos */
+.testimonials-section {
+  scroll-margin-top: 90px;
+}
+
+.testimonials-panel {
+  display: grid;
+  gap: 26px;
+  align-items: center;
+  padding: clamp(26px, 5vw, 64px);
+  border: 1px solid rgba(165, 217, 245, .19);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top left, #243c58, transparent 75%), #0e1c2a;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .23);
+}
+
+.testimonials-copy h2 {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+}
+
+.testimonials-copy p {
+  max-width: 48ch;
+  color: #c9d9e7;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.testimonials-panel .button {
+  justify-self: start;
+  min-height: 48px;
+  padding-inline: 22px;
+  color: var(--accent-soft);
+  text-align: center;
+  white-space: normal;
+}
+
+@media (min-width: 760px) {
+  .testimonials-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
