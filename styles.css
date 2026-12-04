@@ -1353,45 +1353,25 @@ main,
   scroll-margin-top: 90px;
 }
 
-.testimonials-panel {
-  display: grid;
-  gap: 26px;
-  align-items: center;
-  padding: clamp(26px, 5vw, 64px);
-  border: 1px solid rgba(165, 217, 245, .19);
-  border-radius: 20px;
-  background: radial-gradient(ellipse at top left, #243c58, transparent 75%), #0e1c2a;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, .23);
-}
-
-.testimonials-copy h2 {
-  margin-bottom: 14px;
-  font-size: clamp(2rem, 4.5vw, 3.75rem);
-}
-
-.testimonials-copy p {
-  max-width: 48ch;
-  color: #c9d9e7;
-  font-size: 1rem;
-  line-height: 1.6;
+.testimonials-heading p {
+  margin-top: 12px;
+  color: #9bb0c3;
 }
 
 .testimonials-grid {
   display: grid;
-  gap: 16px;
+  gap: clamp(28px, 4vw, 52px);
+  margin-top: 36px;
 }
 
 .testimonial-card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
   min-width: 0;
   margin: 0;
-  padding: clamp(20px, 2.4vw, 28px);
-  border: 1px solid rgba(165, 217, 245, .16);
-  border-top: 2px solid var(--accent);
-  border-radius: 14px;
-  background: rgba(7, 16, 27, .58);
+  padding-top: 24px;
+  border-top: 1px solid rgba(165, 217, 245, .24);
 }
 
 .testimonial-card blockquote {
@@ -1405,9 +1385,7 @@ main,
 .testimonial-card figcaption {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(165, 217, 245, .16);
+  gap: 14px;
 }
 
 .testimonial-card figcaption strong,
@@ -1425,18 +1403,21 @@ main,
 }
 
 .testimonial-avatar {
-  display: grid;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  place-items: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(165, 217, 245, .28);
   border-radius: 50%;
-  background: rgba(255, 98, 0, .14);
-  color: var(--accent-soft);
-  font-weight: 700;
+  background-image: url("assets/retratos-depoimentos.webp");
+  background-repeat: no-repeat;
+  background-size: 300% auto;
 }
 
-@media (min-width: 920px) {
+.testimonial-avatar--ra { background-position: left center; }
+.testimonial-avatar--cm { background-position: center; }
+.testimonial-avatar--dp { background-position: right center; }
+
+@media (min-width: 840px) {
   .testimonials-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
