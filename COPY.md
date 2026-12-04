@@ -48,12 +48,11 @@ As espécies são exemplos do briefing. Confirme quais são atendidas nos seus p
 
 **Título:** Você escolhe o ritmo. A gente planeja a pescaria.
 
-**Apoio:** Da primeira saída a uma expedição para guardar na memória. Encontre seu ponto de partida e converse com a gente.
+**Apoio:** Escolha entre um dia de pesca e uma expedição de dois dias. Encontre seu ponto de partida e converse com a gente.
 
 | Sugestão | Duração proposta | Descrição | CTA |
 | --- | --- | --- | --- |
-| Meia jornada | 4 horas | Uma pausa bem aproveitada, com tempo para sentir a água e viver a emoção dos arremessos. | Consultar esse pacote |
-| Jornada completa | 8 horas | Mais tempo para explorar o roteiro, ajustar a estratégia e aproveitar a pescaria no seu ritmo. | Quero um dia de pesca |
+| Diárias de Pesca | 8 horas | Mais tempo para explorar o roteiro, ajustar a estratégia e aproveitar a pescaria no seu ritmo. | Quero um dia de pesca |
 | Expedição | 2 dias | Transforme a pescaria em viagem. Uma experiência pensada a partir da sua vontade de explorar. | Planejar minha expedição |
 
 **Inclusões sugeridas:** Barco e acompanhamento de guia; combustível do roteiro combinado; água e bebidas sem álcool; planejamento da saída.
