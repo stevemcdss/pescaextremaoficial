@@ -632,3 +632,45 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { threshold: 0.15 }).observe(carousel);
   }
 })();
+
+
+(() => {
+  const picker = document.getElementById("language-picker");
+  if (!picker) return;
+
+  const summary = picker.querySelector("summary");
+  const original = picker.querySelector("button");
+  const links = picker.querySelectorAll("[data-translation]");
+  const page = new URL(window.location.href);
+
+  if (page.protocol === "https:" || page.protocol === "http:") {
+    page.search = "";
+    links.forEach((link) => {
+      const translated = new URL("https://translate.google.com/translate");
+      translated.search = new URLSearchParams({
+        sl: "pt",
+        tl: link.dataset.translation,
+        u: page.href
+      });
+      link.href = translated.href;
+    });
+  }
+
+  original.addEventListener("click", () => {
+    picker.open = false;
+    summary.focus();
+  });
+  links.forEach((link) => link.addEventListener("click", () => {
+    picker.open = false;
+    summary.focus();
+  }));
+  document.addEventListener("click", (event) => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && picker.open) {
+      picker.open = false;
+      summary.focus();
+    }
+  });
+})();
