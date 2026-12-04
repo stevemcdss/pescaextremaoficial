@@ -1382,10 +1382,15 @@ main,
 
 .is-ready .testimonial-slide {
   grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 420ms ease-in-out, visibility 0s linear 420ms;
 }
 
-.is-ready .testimonial-slide:not(.is-current) {
-  visibility: hidden;
+.is-ready .testimonial-slide.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .testimonial-photo {
