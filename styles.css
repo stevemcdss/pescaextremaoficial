@@ -370,10 +370,10 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .package-card h3 { font-size: 32px; margin-bottom: 10px; }
 .package-duration { display: flex; gap: 8px; align-items: center; font-size: 10px; color: #b0bfcf; }
 .package-duration svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
-.package-description { font-size: 12px; line-height: 1.85; color: #a8bece; margin: 24px 0 23px; min-height: 68px; }
-.included-list { display: grid; gap: 12px; font-size: 11px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.package-description { font-size: 12px; line-height: 1.85; color: #a8bece; margin: 20px 0 12px; }
+.included-list { display: grid; gap: 12px; font-size: 1rem; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .included-list li { display: flex; gap: 11px; align-items: start; }
-.included-list li::before { content: "✓"; color: var(--accent); font-size: 11px; flex-shrink: 0; font-weight: bold; }
+.included-list li::before { content: "✓"; color: var(--accent); font-size: 1em; flex-shrink: 0; font-weight: bold; }
 .package-price { padding-top: 27px; margin-top: auto; margin-bottom: 23px; }
 .package-price small { display: block; font-size: 8px; letter-spacing: 1.4px; color: #9bb0c7; margin-bottom: 3px; }
 .package-price strong { display: block; font-family: var(--serif); font-size: 28px; letter-spacing: -.7px; font-weight: 400; color: #ffffff; }
@@ -678,9 +678,8 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
   .package-card { padding: 32px 27px 28px; }
   .package-top { margin-bottom: 31px; }
   .package-card h3 { font-size: 32px; }
-  .package-description { min-height: 84px; font-size: 12px; }
   .package-duration { font-size: 10px; }
-  .included-list { font-size: 11px; gap: 14px; }
+  .included-list { gap: 14px; }
   .featured { margin-top: 0; }
   .package-price { padding-top: 35px; }
   .packages-note { margin-top: 30px; }
