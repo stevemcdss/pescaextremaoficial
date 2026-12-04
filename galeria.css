@@ -1,0 +1,120 @@
+.expedition-gallery {
+  background: radial-gradient(ellipse at 85% 12%, #17384c, transparent 48rem), var(--deep);
+}
+
+.expedition-gallery .nav-links a[aria-current="page"],
+.expedition-back,
+.expedition-intro em { color: var(--accent-soft); }
+
+.expedition-intro {
+  display: grid;
+  gap: clamp(24px, 5vw, 66px);
+  align-items: center;
+  padding-top: clamp(130px, 15vw, 190px);
+}
+
+.expedition-intro h1 {
+  font-size: clamp(2.55rem, 6vw, 5.8rem);
+  margin: 16px 0;
+}
+
+.expedition-intro em { display: block; }
+
+.expedition-intro p {
+  color: #c5d7e4;
+  font-size: 1.125rem;
+}
+
+.expedition-back {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.expedition-collection { margin-top: clamp(48px, 8vw, 100px); }
+
+.expedition-collection h2 {
+  margin-bottom: 24px;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.expedition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 16px;
+}
+
+.expedition-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #385269;
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+  background: var(--navy);
+}
+
+.expedition-photo--featured { aspect-ratio: 5 / 4; }
+
+.expedition-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.expedition-photo:hover img,
+.expedition-photo:focus-visible img { transform: scale(1.035); }
+
+.expedition-photo-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  background: rgba(7, 13, 22, .85);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.expedition-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 44px 0 68px;
+}
+
+.expedition-viewer { width: max-content; }
+
+.expedition-viewer img {
+  width: auto;
+  max-height: calc(100svh - 128px);
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.expedition-viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px;
+}
+
+.expedition-viewer-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #516879;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--deep);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .expedition-intro { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+}

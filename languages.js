@@ -4,6 +4,17 @@
   const language = requested === "en" || requested === "es" ? requested : "pt-BR";
   const column = language === "en" ? 1 : language === "es" ? 2 : 0;
   const entries = [
+    ["Ver galeria completa","View the full gallery","Ver la galería completa"],
+    ["Galeria de","Gallery of","Galería de"],
+    ["expedições.","expeditions.","expediciones."],
+    ["Galeria de expedições — Pesca Extrema","Expedition gallery — Pesca Extrema","Galería de expediciones — Pesca Extrema"],
+    ["Veja fotos das pescarias e expedições da Pesca Extrema.","See photos from Pesca Extrema fishing trips and expeditions.","Mira fotos de las salidas de pesca y expediciones de Pesca Extrema."],
+    ["Registros das pescarias da Pesca Extrema.","Photos from Pesca Extrema fishing trips.","Imágenes de las jornadas de pesca de Pesca Extrema."],
+    ["Fotos das pescarias","Fishing trip photos","Fotos de las jornadas de pesca"],
+    ["Fotografia de uma pescaria da Pesca Extrema","Photo from a Pesca Extrema fishing trip","Foto de una jornada de Pesca Extrema"],
+    ["Ampliar foto","Enlarge photo","Ampliar foto"],
+    ["Foto anterior","Previous photo","Foto anterior"],
+    ["Próxima foto","Next photo","Siguiente foto"],
     ["Pular para o conteúdo","Skip to content","Saltar al contenido"],
     ["PESCA ESPORTIVA · CEARÁ","SPORT FISHING · CEARÁ","PESCA DEPORTIVA · CEARÁ"],
     ["Inicio","Home","Inicio"],
@@ -209,6 +220,13 @@
   document.documentElement.lang = language;
   if (column === 0) return;
 
+  document.querySelectorAll("[data-language-link]").forEach(link => {
+    const destination = new URL(link.href);
+    destination.searchParams.set("lang", language);
+    link.href = destination.href;
+  });
+  document.title = text(document.title);
+
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
@@ -228,5 +246,6 @@
   document.querySelectorAll('meta[name="description"], meta[property^="og:"]').forEach(meta => {
     meta.content = text(meta.content);
   });
-  document.querySelector('meta[property="og:locale"]').content = language === "en" ? "en_US" : "es_ES";
+  const locale = document.querySelector('meta[property="og:locale"]');
+  if (locale) locale.content = language === "en" ? "en_US" : "es_ES";
 })();
