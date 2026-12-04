@@ -328,33 +328,23 @@ document.addEventListener("DOMContentLoaded", function () {
         "fotos-galeria/castanhao-4.jpg"
       ]
     },
-    coreau: {
-      nome: "Rio Coreaú",
-      local: "Camocim — CE",
-      desc: "Localizado no litoral oeste cearense, suas águas calmas serpenteiam entre dunas e vegetação densa de mangue. Destaca-se pela claridade da água nas marés secas, permitindo fisgar Robalos-Peva troféu e combater grandes Pescadas Amarelas em canais profundos.",
-      tags: ["Robalo Peva", "Robalo Flecha", "Pescada Amarela", "Camurupim"],
-      // Visão satélite do Rio Coreaú em Camocim:
-      mapa: "https://maps.google.com/maps?q=Rio+Coreau,Camocim,Ceara&t=k&z=13&ie=UTF8&iwloc=&output=embed",
-      fotos: [
-        "fotos-galeria/coreau-1.jpg",
-        "fotos-galeria/coreau-2.jpg",
-        "fotos-galeria/coreau-3.jpg",
-        "fotos-galeria/coreau-4.jpg"
-      ]
+    "areia-branca": {
+      nome: "Rio Apodi-Mossoró",
+      local: "Areia Branca — RN",
+      desc: "Areia Branca cresceu à margem do rio Apodi-Mossoró, onde a pesca e a produção de sal marcaram a história do povoado. Em 1878, a primeira salina local foi explorada na Serra Vermelha. Perto da foz, entre Areia Branca e Grossos, a maré percorre canais e gamboas cercados por manguezais e salinas.",
+      tags: ["Robalo Peva", "Pescada"],
+      mapa: "https://maps.google.com/maps?q=Rio%20Apodi-Mossor%C3%B3%2C%20Areia%20Branca%2C%20RN%2C%20Brasil&t=k&z=13&output=embed",
+      mapaLabel: "Rio Apodi-Mossoró — Areia Branca",
+      fotos: ["fotos-rios/areia-branca_foto-cid-neto.jpeg"]
     },
-    mundau: {
-      nome: "Rio Mundaú",
-      local: "Trairi — CE",
-      desc: "Um cenário preservado de águas verdes e marés limpas. Excelente para modalidades com linhas leves e iscas soft, onde o pescador encontra desde o ataque rápido dos pequenos xaréus até a briga bruta com robalos nas margens sombreadas.",
-      tags: ["Camurim", "Xaréu", "Ubarana", "Carapau"],
-      // Visão satélite da Barra do Mundaú em Trairi:
-      mapa: "https://maps.google.com/maps?q=Barra+do+Rio+Mundau,Trairi,Ceara&t=k&z=13&ie=UTF8&iwloc=&output=embed",
-      fotos: [
-        "fotos-galeria/mundau-1.jpg",
-        "fotos-galeria/mundau-2.jpg",
-        "fotos-galeria/mundau-3.jpg",
-        "fotos-galeria/mundau-4.jpg"
-      ]
+    "porto-do-mangue": {
+      nome: "Rio das Conchas",
+      local: "Porto do Mangue — RN",
+      desc: "Porto do Mangue nasceu em torno de um pequeno porto à beira do manguezal. Famílias ligadas ao trabalho marítimo se instalaram ali, e a pesca ajudou o povoado a crescer. No estuário do rio das Conchas, a maré movimenta as águas dos canais entre manguezais e salinas.",
+      tags: ["Camurim", "Xaréu"],
+      mapa: "https://maps.google.com/maps?q=Rio%20das%20Conchas%2C%20Porto%20do%20Mangue%2C%20RN%2C%20Brasil&t=k&z=13&output=embed",
+      mapaLabel: "Rio das Conchas — Porto do Mangue",
+      fotos: ["fotos-rios/Captura de tela 2026-12-01 205701.png"]
     },
     acarau: {
       nome: "Rio Acaraú",
@@ -381,7 +371,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const mFotoPrincipal = document.getElementById("m-rio-foto-principal");
   const mThumbs = document.getElementById("m-rio-thumbs");
   const mBtnWpp = document.getElementById("m-rio-btn-wpp");
-  const mMapa = document.getElementById("m-rio-mapa"); // Elemento do Mapa
+  const mMapa = document.getElementById("m-rio-mapa");
+  const mMapaTitulo = document.getElementById("m-rio-mapa-titulo");
+  const mMapaLabel = document.getElementById("m-rio-mapa-label");
 
   function abrirModal(chave) {
     const rio = dadosRios[chave];
@@ -393,7 +385,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Atualiza o mapa via satélite do rio clicado
     if (mMapa) {
+      mMapa.title = `Mapa de ${rio.nome} em ${rio.local}`;
       mMapa.src = rio.mapa;
+      mMapaTitulo.textContent = rio.mapaLabel ? "Localização no estuário" : "Ponto de Embarque & Navegação";
+      mMapaLabel.textContent = rio.mapaLabel || "Estrutura de Pesca Mapeada";
     }
 
     // Tags de peixes
