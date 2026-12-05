@@ -8,9 +8,9 @@
   <title>Galeria de expedições — Pesca Extrema</title>
   <link rel="icon" href="assets/logo-pesca-extrema.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="galeria.css">
-  <script src="languages.js?v=3" defer></script>
-  <script src="galeria.js" defer></script>
+  <link rel="stylesheet" href="galeria.css?v=2">
+  <script src="languages.js?v=4" defer></script>
+  <script src="galeria.js?v=2" defer></script>
 </head>
 <body class="expedition-gallery">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -51,39 +51,41 @@
     </div>
   </header>
   <main id="conteudo" class="container">
-    <section class="expedition-intro" aria-labelledby="galeria-titulo">
-      <div>
-        <a class="expedition-back" href="index.html#inicio" data-language-link>Voltar ao início</a>
-        <h1 id="galeria-titulo">Galeria de <em>expedições.</em></h1>
-        <p>Registros das pescarias da Pesca Extrema.</p>
+    <section class="expedition-collection" aria-labelledby="galeria-titulo">
+      <h1 id="galeria-titulo">Galeria</h1>
+      <div class="expedition-filters" role="group" aria-label="Filtrar galeria" hidden>
+        <button type="button" data-media-filter="all" aria-pressed="true">Tudo</button>
+        <button type="button" data-media-filter="photo" aria-pressed="false">Fotos</button>
+        <button type="button" data-media-filter="video" aria-pressed="false">Vídeos</button>
       </div>
-        <a class="expedition-photo expedition-photo--featured" href="fotos-galeria/guisteffen__2019-05-07T123347.000Z.jpg" data-expedition-photo>
-          <img src="fotos-galeria/guisteffen__2019-05-07T123347.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" fetchpriority="high" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
-        </a>
-    </section>
-    <section class="expedition-collection" aria-labelledby="fotos-titulo">
-      <h2 id="fotos-titulo">Fotos das pescarias</h2>
       <div class="expedition-grid">
-        <a class="expedition-photo" href="fotos-galeria/guisteffen__2019-08-28T180000.000Z.jpg" data-expedition-photo>
+        <a class="expedition-tile expedition-tile--tall" href="assets/video1.mp4" data-media="video">
+          <img src="assets/topo-pesca-extrema.png" alt="" decoding="async">
+          <span class="expedition-video-label"><span aria-hidden="true">▶</span> Vídeo</span>
+        </a>
+        <a class="expedition-tile expedition-tile--wide" href="fotos-galeria/guisteffen__2019-05-07T123347.000Z.jpg" data-media="photo">
+          <img src="fotos-galeria/guisteffen__2019-05-07T123347.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
+          <span class="sr-only">Ampliar foto</span>
+        </a>
+        <a class="expedition-tile expedition-tile--tall" href="fotos-galeria/guisteffen__2019-08-28T180000.000Z.jpg" data-media="photo">
           <img src="fotos-galeria/guisteffen__2019-08-28T180000.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
+          <span class="sr-only">Ampliar foto</span>
         </a>
-        <a class="expedition-photo" href="fotos-galeria/pesca_extrema_ne__2018-11-22T070824.000Z.jpg" data-expedition-photo>
+        <a class="expedition-tile expedition-tile--square" href="fotos-galeria/pesca_extrema_ne__2018-11-22T070824.000Z.jpg" data-media="photo">
           <img src="fotos-galeria/pesca_extrema_ne__2018-11-22T070824.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
+          <span class="sr-only">Ampliar foto</span>
         </a>
-        <a class="expedition-photo" href="fotos-galeria/pesca_extrema_ne__2018-12-07T110835.000Z.jpg" data-expedition-photo>
+        <a class="expedition-tile expedition-tile--wide" href="fotos-galeria/pesca_extrema_ne__2018-12-07T110835.000Z.jpg" data-media="photo">
           <img src="fotos-galeria/pesca_extrema_ne__2018-12-07T110835.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
+          <span class="sr-only">Ampliar foto</span>
         </a>
-        <a class="expedition-photo" href="fotos-galeria/pesca_extrema_ne__2021-10-08T175618.000Z.jpg" data-expedition-photo>
+        <a class="expedition-tile expedition-tile--tall" href="fotos-galeria/pesca_extrema_ne__2021-10-08T175618.000Z.jpg" data-media="photo">
           <img src="fotos-galeria/pesca_extrema_ne__2021-10-08T175618.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
+          <span class="sr-only">Ampliar foto</span>
         </a>
-        <a class="expedition-photo" href="fotos-galeria/pesca_extrema_ne__2022-01-04T215411.000Z.jpg" data-expedition-photo>
+        <a class="expedition-tile expedition-tile--square" href="fotos-galeria/pesca_extrema_ne__2022-01-04T215411.000Z.jpg" data-media="photo">
           <img src="fotos-galeria/pesca_extrema_ne__2022-01-04T215411.000Z.jpg" alt="Fotografia de uma pescaria da Pesca Extrema" loading="lazy" decoding="async">
-          <span class="expedition-photo-icon" aria-hidden="true">+</span><span class="sr-only">Ampliar foto</span>
+          <span class="sr-only">Ampliar foto</span>
         </a>
       </div>
     </section>
@@ -92,13 +94,14 @@
       <a class="button button-accent" href="index.html#contato" data-language-link>Reserve sua pescaria</a>
     </footer>
   </main>
-  <dialog class="expedition-viewer" aria-label="Imagem da galeria">
-    <img alt="">
+  <dialog class="expedition-viewer" aria-label="Visualizador da galeria">
+    <img alt="" hidden>
+    <video controls playsinline preload="metadata" aria-label="Vídeo de pesca" hidden></video>
     <div class="expedition-viewer-controls">
-      <button type="button" data-photo-step="-1" aria-label="Foto anterior">‹</button>
+      <button type="button" data-photo-step="-1" aria-label="Item anterior">‹</button>
       <span aria-live="polite" aria-atomic="true"></span>
-      <button type="button" data-photo-step="1" aria-label="Próxima foto">›</button>
-      <form method="dialog"><button type="submit" aria-label="Fechar imagem">×</button></form>
+      <button type="button" data-photo-step="1" aria-label="Próximo item">›</button>
+      <form method="dialog"><button type="submit" aria-label="Fechar visualizador">×</button></form>
     </div>
   </dialog>
 </body>

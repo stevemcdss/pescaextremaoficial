@@ -4,6 +4,16 @@
   const language = requested === "en" || requested === "es" ? requested : "pt-BR";
   const column = language === "en" ? 1 : language === "es" ? 2 : 0;
   const entries = [
+    ["Filtrar galeria","Filter gallery","Filtrar galería"],
+    ["Tudo","All","Todo"],
+    ["Fotos","Photos","Fotos"],
+    ["Vídeos","Videos","Vídeos"],
+    ["Vídeo","Video","Vídeo"],
+    ["Visualizador da galeria","Gallery viewer","Visor de la galería"],
+    ["Vídeo de pesca","Fishing video","Vídeo de pesca"],
+    ["Item anterior","Previous item","Elemento anterior"],
+    ["Próximo item","Next item","Elemento siguiente"],
+    ["Fechar visualizador","Close viewer","Cerrar visor"],
     ["Ver galeria completa","View the full gallery","Ver la galería completa"],
     ["Galeria de","Gallery of","Galería de"],
     ["expedições.","expeditions.","expediciones."],
