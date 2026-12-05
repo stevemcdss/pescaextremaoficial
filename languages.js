@@ -30,6 +30,7 @@
     ["Inicio","Home","Inicio"],
     ["Experiência","Experience","Experiencia"],
     ["Roteiros","Destinations","Destinos"],
+    ["Destinos","Destinations","Destinos"],
     ["Pacotes","Packages","Paquetes"],
     ["Galeria","Gallery","Galería"],
     ["Reserve sua pescaria ↗","Book your fishing trip ↗","Reserva tu salida de pesca ↗"],
