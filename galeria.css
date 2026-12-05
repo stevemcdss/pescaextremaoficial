@@ -6,36 +6,7 @@
 
 .expedition-collection {
   padding-top: clamp(110px, 12vw, 150px);
-}
-
-.expedition-collection h1 {
-  margin-bottom: 16px;
-  font-size: clamp(2.25rem, 5vw, 4rem);
-}
-
-.expedition-filters:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.expedition-filters button {
-  min-height: 42px;
-  padding: 6px 16px;
-  border: 1px solid #395365;
-  border-radius: 5px;
-  color: var(--ink);
-  background: transparent;
-  font: inherit;
-  font-size: .9rem;
-  cursor: pointer;
-}
-
-.expedition-filters button[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent-soft);
-  background: #382417;
+  padding-bottom: 48px;
 }
 
 .expedition-grid {
@@ -69,24 +40,6 @@
 .expedition-tile:focus-visible img { transform: scale(1.035); }
 
 .expedition-tile:focus-visible { outline-offset: -4px; }
-
-.expedition-video-label {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 5px 9px;
-  border-radius: 4px;
-  background: rgba(7, 13, 22, .9);
-  color: #fff;
-  font-size: .8rem;
-}
-
-.expedition-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 32px 0 58px;
-}
 
 .expedition-viewer {
   width: min(900px, calc(100% - 32px));

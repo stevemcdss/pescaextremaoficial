@@ -39,24 +39,12 @@
   });
 
   const tiles = [...document.querySelectorAll("[data-media]")];
-  const filters = document.querySelector(".expedition-filters");
-  const filterButtons = [...filters.querySelectorAll("[data-media-filter]")];
-
-  filters.hidden = false;
-  filterButtons.forEach(button => button.addEventListener("click", () => {
-    const selected = button.dataset.mediaFilter;
-    filterButtons.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
-    tiles.forEach(tile => {
-      tile.hidden = selected !== "all" && tile.dataset.media !== selected;
-    });
-  }));
 
   const viewer = document.querySelector(".expedition-viewer");
   if (typeof viewer.showModal !== "function") return;
 
   const image = viewer.querySelector("img");
   const video = viewer.querySelector("video");
-  let visibleTiles = [];
   let current = 0;
 
   function clearVideo() {
@@ -68,8 +56,8 @@
   }
 
   function show(index) {
-    current = (index + visibleTiles.length) % visibleTiles.length;
-    const tile = visibleTiles[current];
+    current = (index + tiles.length) % tiles.length;
+    const tile = tiles[current];
     clearVideo();
     video.hidden = tile.dataset.media !== "video";
     image.hidden = !video.hidden;
@@ -83,12 +71,11 @@
 
   }
 
-  tiles.forEach(tile => {
+  tiles.forEach((tile, index) => {
     tile.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      visibleTiles = tiles.filter(item => !item.hidden);
-      show(visibleTiles.indexOf(tile));
+      show(index);
       viewer.showModal();
     });
   });
@@ -99,7 +86,7 @@
 
   viewer.addEventListener("close", clearVideo);
   viewer.addEventListener("keydown", event => {
-    if (event.target === video || visibleTiles.length < 2) return;
+    if (event.target === video || tiles.length < 2) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       show(current + (event.key === "ArrowLeft" ? -1 : 1));
