@@ -92,6 +92,26 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
   });
   desktop.addEventListener("change", () => { if (desktop.matches) closeMenu(); });
 
+  function centerMenuSection(section, behavior) {
+    const topEdge = header.getBoundingClientRect().bottom;
+    const available = Math.max(1, window.innerHeight - topEdge);
+    const bounds = section.getBoundingClientRect();
+    const heading = section.querySelector("h1, h2");
+    const focusArea = bounds.height > available && heading
+      ? heading.getBoundingClientRect()
+      : bounds;
+    const top = window.scrollY + focusArea.top + focusArea.height / 2 - topEdge - available / 2;
+    window.scrollTo({ top: Math.max(0, top), behavior });
+  }
+
+  const initialHash = window.location.hash;
+  if (initialHash && [...nav.querySelectorAll('a[href^="#"]')].some(link => link.hash === initialHash)) {
+    window.addEventListener("load", () => {
+      const section = document.getElementById(initialHash.slice(1));
+      if (section && window.location.hash === initialHash) centerMenuSection(section, "instant");
+    }, { once: true });
+  }
+
   // Rolagem suave, foco de teclado e fechamento do menu após navegar.
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -103,7 +123,12 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
       if (!target) return;
       event.preventDefault();
       closeMenu();
-      target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+      const behavior = reducedMotion.matches ? "instant" : "smooth";
+      if (header.contains(link) && target.matches("section")) {
+        centerMenuSection(target, behavior);
+      } else {
+        target.scrollIntoView({ behavior, block: "start" });
+      }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
       try { window.history.replaceState(null, "", href); } catch (_) { /* file:// */ }
