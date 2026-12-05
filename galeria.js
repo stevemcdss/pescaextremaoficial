@@ -56,8 +56,6 @@
 
   const image = viewer.querySelector("img");
   const video = viewer.querySelector("video");
-  const counter = viewer.querySelector("[aria-live]");
-  const steps = [...viewer.querySelectorAll("[data-photo-step]")];
   let visibleTiles = [];
   let current = 0;
 
@@ -83,8 +81,6 @@
       video.src = tile.href;
     }
 
-    counter.textContent = `${current + 1} / ${visibleTiles.length}`;
-    steps.forEach(button => { button.disabled = visibleTiles.length < 2; });
   }
 
   tiles.forEach(tile => {
@@ -97,8 +93,8 @@
     });
   });
 
-  steps.forEach(button => {
-    button.addEventListener("click", () => show(current + Number(button.dataset.photoStep)));
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
   });
 
   viewer.addEventListener("close", clearVideo);
