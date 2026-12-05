@@ -12,6 +12,8 @@
     menu.setAttribute("aria-label", text(open ? "Fechar menu" : "Abrir menu"));
   }
 
+  setupAnchorScrolling(header, () => setMenu(false));
+
   menu.addEventListener("click", () => {
     picker.open = false;
     setMenu(menu.getAttribute("aria-expanded") !== "true");
