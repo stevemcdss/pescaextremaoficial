@@ -534,7 +534,7 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 /* ========================================================
    RODAPÉ E BOTÃO FLUTUANTE
    ======================================================== */
-.site-footer { background: transparent; color: #dce4ed; padding-top: 44px; }
+.site-footer { background: var(--navy); color: #dce4ed; padding-top: 44px; }
 .footer-main { display: grid; gap: 27px; padding-bottom: 34px; }
 .footer-main>p { font-family: var(--serif); font-size: 18px; line-height: 1.5; color: #9bb0c3; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px 23px; align-items: center; font-size: 11px; }
