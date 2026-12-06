@@ -5,10 +5,11 @@ function setupAnchorScrolling(header, closeMenu) {
     const available = Math.max(1, window.innerHeight - topEdge);
     const bounds = section.getBoundingClientRect();
     const heading = section.querySelector("h1, h2");
-    const focusArea = bounds.height > available && heading
+    const focus = section.querySelector("[data-anchor-focus]");
+    const focusArea = focus ? focus.getBoundingClientRect() : bounds.height > available && heading
       ? heading.getBoundingClientRect()
       : bounds;
-    const top = window.scrollY + focusArea.top + focusArea.height / 2 - topEdge - available / 2;
+    const top = window.scrollY + focusArea.top + Math.min(focusArea.height, available) / 2 - topEdge - available / 2;
     window.scrollTo({ top: Math.max(0, top), behavior });
   }
 
