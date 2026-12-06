@@ -149,7 +149,7 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .hero-explore { position: absolute; bottom: 35px; left: 0; display: flex; align-items: center; gap: 20px; font-size: 8px; letter-spacing: 2px; }
 .explore-arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; font-size: 16px; }
 .photo-disclosure { position: absolute; bottom: 12px; right: 14px; color: #9bb0c3; font-size: 8px; letter-spacing: .6px; }
-.strip-inner { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 26px; border-block: 1px solid rgba(255, 255, 255, 0.08); }
+.strip-inner { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 26px; }
 .strip-inner>span { display: flex; justify-content: center; align-items: center; gap: 11px; font-size: 11px; letter-spacing: .25px; color: #a2b7cb; }
 .strip-inner svg { width: 21px; height: 21px; fill: none; stroke: var(--sky); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -174,26 +174,6 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
   padding: 100px 0;
   background: transparent;
   overflow: hidden;
-}
-
-.trajetoria-section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-}
-
-.trajetoria-section::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 98, 0, 0.15), transparent);
 }
 
 .trajetoria-grid {
@@ -395,8 +375,6 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
   align-items: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #fff;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .galeria-vignette {
@@ -522,7 +500,7 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 /* ========================================================
    SEÇÃO: RESERVA / CONTATO (WHATSAPP)
    ======================================================== */
-.contact-section { background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.contact-section { background: transparent; }
 .contact-grid { display: grid; gap: 38px; align-items: center; }
 .contact-copy h2 { font-size: clamp(45px, 6.2vw, 76px); margin: 20px 0 26px; line-height: 1.07; text-shadow: 2px 4px 0 #7e2d00, 3px 6px 14px rgba(0, 0, 0, 0.85); }
 .contact-copy h2 em { color: var(--accent); }
@@ -556,7 +534,7 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 /* ========================================================
    RODAPÉ E BOTÃO FLUTUANTE
    ======================================================== */
-.site-footer { background: transparent; color: #dce4ed; padding-top: 44px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.site-footer { background: transparent; color: #dce4ed; padding-top: 44px; }
 .footer-main { display: grid; gap: 27px; padding-bottom: 34px; }
 .footer-main>p { font-family: var(--serif); font-size: 18px; line-height: 1.5; color: #9bb0c3; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px 23px; align-items: center; font-size: 11px; }
@@ -818,7 +796,6 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
   position: relative;
   padding-block: 80px;
   background: transparent;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .roteiros-mini-header {
