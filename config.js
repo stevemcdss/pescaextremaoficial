@@ -3,7 +3,7 @@
    em produção. Deixe vazio enquanto não tiver o contato verdadeiro. */
 window.PESCA_CONFIG = Object.freeze({
   brandName: "Pesca Extrema",
-  whatsappNumber: "",
+  whatsappNumber: "5551981419269",
   instagramUrl: "",
   facebookUrl: ""
 });
