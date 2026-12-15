@@ -213,11 +213,8 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
       fallback.target = "_blank";
       fallback.rel = "noopener noreferrer";
       document.getElementById("whatsapp-fallback").hidden = false;
-      // Abertura iniciada pelo clique. A mensagem só é enviada pelo visitante.
-      const opened = window.open(url, "_blank", "noopener,noreferrer");
-      // Alguns navegadores retornam null com noopener mesmo após abrir a janela.
-      // O link de apoio permite tentar novamente sem navegação duplicada.
-      void opened;
+      // Pede ao sistema que abra o aplicativo. O link HTTPS continua disponível.
+      window.location.assign(`whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`);
       return;
     }
     document.getElementById("pending-message").value = message;
