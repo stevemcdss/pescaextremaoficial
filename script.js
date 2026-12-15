@@ -94,6 +94,17 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
 
   setupAnchorScrolling(header, closeMenu);
 
+  const picker = document.getElementById("language-picker");
+  picker.addEventListener("toggle", () => {
+    if (picker.open && !desktop.matches) closeMenu();
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("contact-visible", entry.isIntersecting);
+    });
+    observer.observe(form.closest(".booking-card"));
+  }
+
   // Header toujours fixe; parallax désactivé sur mobile, mouvement réduit et Save-Data.
   const parallaxSections = [...document.querySelectorAll("[data-parallax]")];
   let scrollScheduled = false;
@@ -385,6 +396,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     mBtnWpp.href = "#contato";
+    if (window.matchMedia("(max-width: 959px)").matches) {
+      overlay.querySelector(".modal-rio-janela").scrollTop = 0;
+    }
     overlay.classList.add("is-open");
     document.body.style.overflow = "hidden";
   }
@@ -406,6 +420,9 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   btnFechar.addEventListener("click", fecharModal);
+  mBtnWpp.addEventListener("click", (event) => {
+    if (window.matchMedia("(max-width: 959px)").matches && !event.ctrlKey && !event.metaKey) fecharModal();
+  }, true);
 
   overlay.addEventListener("click", function (e) {
     if (e.target === overlay) fecharModal();
@@ -510,6 +527,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const video = document.getElementById("heroVideo");
   if (!video) return;
 
+  if (window.matchMedia("(max-width: 959px)").matches &&
+      (navigator.connection?.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    video.preload = "none";
+    return;
+  }
   const tempoEsperaFoto = 3500; // 3.5 segundos na foto antes do vídeo
   let temporizadorPlay = null;
 

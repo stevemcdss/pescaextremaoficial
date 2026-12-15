@@ -4,6 +4,14 @@ function setupAnchorScrolling(header, closeMenu) {
     const topEdge = header.getBoundingClientRect().bottom;
     const available = Math.max(1, window.innerHeight - topEdge);
     const bounds = section.getBoundingClientRect();
+    if (window.matchMedia("(max-width: 959px)").matches) {
+      const start = section.id === "contato" ? section.querySelector(".booking-card")
+        : section.querySelector(".container");
+      const y = (start || section).getBoundingClientRect().top;
+      const top = section.id === "inicio" ? 0 : Math.max(0, window.scrollY + y - topEdge - 16);
+      window.scrollTo({ top, behavior });
+      return;
+    }
     const heading = section.querySelector("h1, h2");
     const focus = section.querySelector("[data-anchor-focus]");
     const focusArea = focus ? focus.getBoundingClientRect() : bounds.height > available && heading

@@ -87,6 +87,27 @@
   });
 
   viewer.addEventListener("close", clearVideo);
+  const compact = window.matchMedia("(max-width: 959px)");
+  const close = document.createElement("button");
+  close.className = "dialog-close mobile-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", text("Fechar"));
+  close.addEventListener("click", () => viewer.close());
+  viewer.append(close);
+  let start;
+  image.addEventListener("touchstart", event => {
+    start = compact.matches && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  image.addEventListener("touchcancel", () => { start = null; });
+  image.addEventListener("touchend", event => {
+    if (!start || !event.changedTouches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   viewer.addEventListener("keydown", event => {
     if (event.target === video || tiles.length < 2) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {

@@ -1553,3 +1553,150 @@ main,
 @media (max-width: 419px) {
   .language-picker summary span { display: none; }
 }
+
+/* Telas com menu compacto. O desktop começa em 960px. */
+@media screen and (max-width: 959px) {
+  body { --gutter: clamp(16px, 5vw, 34px); background-attachment: scroll; }
+  .container { width: min(calc(100% - var(--gutter) - var(--gutter)), 740px); }
+  .section, .trajetoria-section, .roteiros-minimal { padding-block: clamp(32px, 9vw, 60px); }
+  .coqueiro-wrap { opacity: .22; filter: none; }
+  .site-header { top: 8px; padding-inline: 10px; }
+  .nav-shell { padding: 8px 10px; min-height: 62px; gap: 6px; }
+  .site-header .brand { margin-right: auto; gap: 8px; min-width: 0; flex-shrink: 1; }
+  .site-header .brand-logo { width: 42px; height: 42px; }
+  .site-header .brand-type strong { font-size: clamp(12px, 3.8vw, 17px); letter-spacing: .3px; }
+  .site-header .brand-type small { font-size: clamp(6px, 1.8vw, 8px); letter-spacing: .7px; margin-top: 5px; }
+  .menu-toggle { flex: none; }
+  .nav-links { inset-inline: 0; top: calc(100% + 6px); padding: 8px; }
+  .nav-links, .language-options { max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-links a { font-size: 16px; min-height: 46px; }
+  .nav-links .mobile-reserve { margin-top: 4px; }
+  .hero { min-height: clamp(540px, 94svh, 850px); }
+  .hero-inner { align-items: flex-end; padding: 265px 0 44px; }
+  .hero-location { display: none; }
+  .hero--real-photo .hero-media :is(img,video) {
+    inset: 70px 0 auto; height: 64%; object-position: 58% top !important;
+    transform: none; filter: brightness(.92) contrast(1.04);
+    -webkit-mask-image: linear-gradient(transparent,black 4%,black 65%,transparent);
+    mask-image: linear-gradient(transparent,black 4%,black 65%,transparent);
+  }
+  .hero-shade { background: linear-gradient(0deg,#070d16 4%,rgba(7,13,22,.86) 31%,transparent 65%); }
+  .hero h1 { font-size: clamp(34px, 11.9vw, 68px); letter-spacing: -.035em; line-height: 1.02; text-shadow: 0 2px 12px #030811; }
+  .hero-actions { margin-top: 22px; gap: 8px 22px; }
+  .hero-actions .button { min-height: 52px; font-size: 15px; }
+  .hero-actions .text-link { min-height: 44px; font-size: 14px; }
+  .trajetoria-grid, .contact-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .trajetoria-title { font-size: clamp(24px, 7vw, 34px); letter-spacing: -.035em; margin-bottom: 18px; }
+  .trajetoria-destaque { padding-left: 14px; border-width: 3px; }
+  .trajetoria-desc, .contact-copy>p:not(.eyebrow), .roteiros-mini-sub { font-size: 15px; line-height: 1.6; color: #b6c8d8; max-width: 60ch; }
+  .pilar-card { padding: 14px; gap: 12px; }
+  .pilar-card.active, .pilar-card:hover { transform: none; }
+  .pilar-info p { font-size: 14px; line-height: 1.45; color: #b2c4d4; }
+  .trajetoria-fotos-stack { padding-top: 0; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .foto-box.foto-top { height: clamp(180px,56vw,330px); }
+  .foto-box.foto-sub { height: clamp(108px,32vw,205px); }
+  .roteiros-mini-header { margin-bottom: 20px; }
+  .rios-track { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; overflow: visible; padding: 0; }
+  .rio-card { min-width: 0; max-width: none; }
+  .rio-thumb { height: clamp(112px,34vw,200px); }
+  .rio-info { padding: clamp(10px,3vw,18px); }
+  .rio-loc { font-size: 10px; letter-spacing: .45px; line-height: 1.45; }
+  .rio-name { font-size: clamp(16px,4.3vw,21px); letter-spacing: -.35px; }
+  .rio-target, .rio-arrow { font-size: 12px; line-height: 1.45; }
+  .rio-target { color: #b6c8d8; }
+  .rio-arrow { color: #ff9857; }
+  .modal-rio-overlay { padding: 10px; }
+  .modal-rio-janela { max-height: 94dvh; overscroll-behavior: contain; padding: 12px 16px 20px; }
+  .modal-rio-fechar { position: sticky; top: 0; margin: 0 0 -44px auto; z-index: 2; }
+  .modal-rio-fechar, .dialog-close, .selected-species button { width: 44px; height: 44px; }
+  .modal-rio-topo { padding-right: 50px; min-height: 58px; }
+  .modal-rio-corpo>* { min-width: 0; }
+  .modal-rio-col-texto p { font-size: 15px; line-height: 1.6; }
+  .modal-rio-mapa-area { margin-top: 24px; }
+  .modal-rio-destaque-foto { height: clamp(180px,56vw,330px); }
+  .modal-rio-thumb-item { height: clamp(50px,15vw,80px); }
+  .modal-rio-rodape .button { width: 100%; padding-inline: 10px; }
+  .section-heading h2, .roteiros-mini-title { font-size: clamp(32px,8.6vw,46px); text-wrap: balance; }
+  .section-heading .eyebrow { margin-bottom: 12px; }
+  .package-grid, .testimonials-carousel { margin-top: 24px; gap: 18px; }
+  .package-card { padding: 24px clamp(16px,5vw,26px); }
+  .package-top { margin-bottom: 12px; }
+  .package-label,.package-price small { font-size: 10px; letter-spacing: 1.2px; }
+  .package-card h3 { font-size: clamp(26px,7.5vw,32px); }
+  .package-duration, .package-price span, .form-note, .booking-heading p { font-size: 12px; line-height: 1.5; color: #b1c6d7; }
+  .package-description, .packages-note { font-size: 14px; line-height: 1.55; color: #b1c6d7; margin-top: 18px; }
+  .included-list { font-size: 15px; line-height: 1.45; gap: 10px; }
+  .package-card>.button, .booking-submit { font-size: 14px; min-height: 52px; padding-inline: 12px; }
+  .galeria-pesca-section { height: clamp(300px,87vw,440px); align-items: flex-end; justify-content: center; }
+  .galeria-panel { margin: 0 0 36px; }
+  .galeria-vignette { background: linear-gradient(#070d16,transparent 20%,transparent 48%,#070d16 98%); }
+  .galeria-slanted-wrapper { left: 50%; width: 124%; transform: translate(-50%,-50%) rotate(-9deg); }
+  .galeria-slanted-stage,.col-track { gap: 9px; }
+  .galeria-col:nth-child(n+4) { display: none; }
+  .galeria-col { flex: 1; min-width: 0; }
+  .card-img { height: clamp(145px,44vw,255px); border-radius: 7px; }
+  .galeria-btn { display: inline-flex; align-items: center; min-height: 50px; }
+  .expedition-gallery .expedition-collection { padding-top: 88px; }
+  .expedition-gallery .expedition-grid { column-count: 2; column-gap: 8px; }
+  .expedition-gallery .expedition-tile { margin-bottom: 8px; border-radius: 8px; }
+  .testimonial-copy { padding: 20px; gap: 16px; }
+  .testimonial-copy blockquote { font-size: 16px; line-height: 1.55; }
+  .contact-copy h2 { font-size: clamp(38px,11vw,56px); margin: 14px 0; }
+  .booking-card { padding: 22px clamp(14px,4vw,28px); min-width: 0; }
+  .booking-heading h3 { font-size: clamp(21px,6vw,27px); }
+  .booking-heading>.whatsapp-icon { flex: none; }
+  .field label,.whatsapp-fallback { font-size: 14px; }
+  .field input,.field select { font-size: 16px; min-height: 50px; scroll-margin-block: 96px; }
+  .field input::placeholder { color: #a5b9c9; }
+  .booking-submit { gap: 6px; }
+  .footer-main { gap: 18px; padding-bottom: 22px; }
+  .footer-links { gap: 2px 18px; font-size: 14px; }
+  .footer-links a,.footer-bottom a,.whatsapp-fallback a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-bottom,.footer-bottom small { font-size: 12px; line-height: 1.5; color: #a8bece; }
+  .footer-bottom { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .floating-whatsapp { bottom: calc(14px + env(safe-area-inset-bottom)); right: 14px; width: 50px; height: 50px; padding: 0; }
+  .floating-whatsapp>span, body.contact-visible .floating-whatsapp, body:has(.nav-open,.booking-card:focus-within) .floating-whatsapp { display: none; }
+}
+@media screen and (max-width: 519px) {
+  .language-picker summary span { display: none; }
+  .hero-actions .button { max-width: none; width: 100%; }
+  .form-row { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .testimonial-slide { grid-template-rows: auto 1fr; }
+  .testimonial-copy { justify-content: flex-start; }
+}
+@media screen and (max-width: 359px) {
+  .site-header .brand-type small { display: none; }
+  .rios-track { grid-template-columns: minmax(0,1fr); }
+  .rio-thumb { height: 155px; }
+  .booking-submit { font-size: 13px; padding-inline: 6px; }
+}
+@media screen and (min-width: 700px) and (max-width: 959px) {
+  .package-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .trajetoria-fotos-stack { grid-template-columns: 2fr 1fr; }
+  .foto-box.foto-top { grid-area: 1 / 1 / 3 / 2; height: 320px; }
+  .foto-box.foto-sub { height: 156px; }
+}
+@media screen and (max-width: 959px) and (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 100svh; }
+  .hero-inner { padding-block: 106px 24px; }
+  .hero h1 { font-size: clamp(34px,6vw,48px); }
+  .hero-actions { margin-top: 15px; }
+  .hero--real-photo .hero-media :is(img,video) { inset: 0; height: 100%; object-position: 65% center !important; mask-image: none; -webkit-mask-image: none; }
+  .hero-shade { background: linear-gradient(90deg,#070d16e6,transparent); }
+}
+@media screen and (max-width: 959px) and (prefers-reduced-motion: reduce) {
+  .galeria-col .col-track { animation: none; }
+}
+@media screen and (max-width: 959px) {
+  .section-heading h2 + p { margin: 14px auto 0; font-size: 15px; line-height: 1.55; }
+  .expedition-gallery [data-media="video"]::after {
+    content: "▶"; position: absolute; inset: 0; margin: auto; width: 44px; height: 44px;
+    background: #070d16bf; border: 1px solid #ffffffa6; border-radius: 50%; display: grid; place-items: center;
+  }
+  .expedition-viewer img { touch-action: pan-y pinch-zoom; }
+  .expedition-viewer .mobile-close { display: grid; place-items: center; padding: 0; }
+  .hero--real-photo .hero-media img { transition: none; }
+}
+@media screen and (min-width: 960px) {
+  .expedition-viewer .mobile-close { display: none; }
+}
