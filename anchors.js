@@ -1,6 +1,6 @@
 function setupAnchorScrolling(header, closeMenu) {
   const routes = {
-    "inicio": "",
+    "inicio": "inicio/",
     "sobre": "experiencia/",
     "roteiros": "destinos/",
     "pacotes": "pacotes/",
