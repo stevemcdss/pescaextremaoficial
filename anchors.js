@@ -59,7 +59,9 @@ function setupAnchorScrolling(header, closeMenu) {
   if (section && requested && !gallery) {
     const initialAddress = location.href;
     window.addEventListener("load", () => {
-      if (location.href === initialAddress) centerTarget(section, "instant");
+      if (location.href !== initialAddress) return;
+      const animate = initial === "roteiros" && !reducedMotion.matches;
+      centerTarget(section, animate ? "smooth" : "instant");
     }, { once: true });
   }
 
