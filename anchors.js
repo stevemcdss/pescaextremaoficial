@@ -1,10 +1,31 @@
-// Usa a URL da pasta ao abrir a página inicial por um link antigo.
-if (/^https?:$/.test(location.protocol) && location.pathname.endsWith("/index.html")) {
-  const directory = location.pathname.slice(0, -"index.html".length);
-  history.replaceState(history.state, "", directory + location.search + location.hash);
-}
-
 function setupAnchorScrolling(header, closeMenu) {
+  const routes = {
+    "inicio": "",
+    "sobre": "experiencia/",
+    "roteiros": "destinos/",
+    "pacotes": "pacotes/",
+    "depoimentos": "depoimentos/",
+    "contato": "contato/",
+    "galeria": "galeria/"
+  };
+  const base = new URL("./", location.href);
+  const gallery = location.pathname.endsWith("/galeria.html");
+  const original = new URL(location.href);
+  const requested = original.searchParams.get("section") || original.hash.slice(1);
+  original.searchParams.delete("section");
+
+  function updateAddress(id) {
+    if (!Object.hasOwn(routes, id) || location.protocol === "file:") return;
+    const destination = new URL(routes[id] || "./", base);
+    destination.search = original.search;
+    history.replaceState(history.state, "", destination.href);
+    document.querySelectorAll("[data-language]").forEach(link => {
+      const translated = new URL(destination);
+      translated.searchParams.set("lang", link.dataset.language);
+      link.href = translated.href;
+    });
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function centerTarget(section, behavior) {
     const topEdge = header.getBoundingClientRect().bottom;
@@ -27,11 +48,18 @@ function setupAnchorScrolling(header, closeMenu) {
     window.scrollTo({ top: Math.max(0, top), behavior });
   }
 
-  const initialHash = window.location.hash;
-  if (initialHash) {
+  const initial = gallery ? "galeria" : requested || "inicio";
+  const section = document.getElementById(initial);
+  if (location.protocol !== "file:") {
+    const baseElement = document.createElement("base");
+    baseElement.href = base.href;
+    document.head.prepend(baseElement);
+    updateAddress(initial);
+  }
+  if (section && requested && !gallery) {
+    const initialAddress = location.href;
     window.addEventListener("load", () => {
-      const section = document.getElementById(initialHash.slice(1));
-      if (section && window.location.hash === initialHash) centerTarget(section, "instant");
+      if (location.href === initialAddress) centerTarget(section, "instant");
     }, { once: true });
   }
 
@@ -50,7 +78,7 @@ function setupAnchorScrolling(header, closeMenu) {
       centerTarget(target, behavior);
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
-      try { window.history.replaceState(null, "", href); } catch (_) { /* file:// */ }
+      updateAddress(target.id);
     });
   });
 }

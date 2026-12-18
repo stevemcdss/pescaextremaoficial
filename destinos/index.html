@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Pesca Extrema</title>
+  <script>
+    const destination = new URL("../", location.href);
+    destination.search = location.search;
+    destination.searchParams.set("section", "roteiros");
+    location.replace(destination.href);
+  </script>
+</head>
+<body><a href="../#roteiros">Pesca Extrema</a></body>
+</html>
