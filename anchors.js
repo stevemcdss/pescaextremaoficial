@@ -1,3 +1,9 @@
+// Usa a URL da pasta ao abrir a página inicial por um link antigo.
+if (/^https?:$/.test(location.protocol) && location.pathname.endsWith("/index.html")) {
+  const directory = location.pathname.slice(0, -"index.html".length);
+  history.replaceState(history.state, "", directory + location.search + location.hash);
+}
+
 function setupAnchorScrolling(header, closeMenu) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function centerTarget(section, behavior) {
