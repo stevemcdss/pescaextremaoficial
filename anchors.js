@@ -64,10 +64,10 @@ function setupAnchorScrolling(header, closeMenu) {
   }
 
   // Rolagem suave, foco de teclado e fechamento do menu após navegar.
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('a[href^="#"], a[data-section]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const href = link.getAttribute("href");
+      const href = link.dataset.section ? "#" + link.dataset.section : link.getAttribute("href");
       if (!href || !href.startsWith("#") || href.length === 1) return;
       let target;
       try { target = document.getElementById(decodeURIComponent(href.slice(1))); } catch (_) { return; }

@@ -50,7 +50,7 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
   window.BravaBooking = window.PescaBooking; // Compatibilidade com a primeira versão.
 
   document.querySelectorAll("[data-brand]").forEach((el) => { el.textContent = brand; });
-  document.title = `${brand} | ${pescaText("Pesca esportiva no Ceará")}`;
+  if (document.documentElement.lang !== "pt-BR") document.title = `${brand} | ${pescaText("Pesca esportiva no Ceará")}`;
   document.getElementById("current-year").textContent = String(new Date().getFullYear());
   document.querySelector('meta[property="og:title"]').content = document.title;
   const defaultMessage = pescaText("Olá! Quero conhecer os roteiros de pesca esportiva no Ceará com a {brand}. Pode me informar datas, valores e o que está incluso?", { brand });
@@ -92,6 +92,10 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
   });
   desktop.addEventListener("change", () => { if (desktop.matches) closeMenu(); });
 
+  const selectedPackage = new URLSearchParams(location.search).get("package");
+  if ([...packageField.options].some(option => option.value === selectedPackage)) {
+    packageField.value = selectedPackage;
+  }
   setupAnchorScrolling(header, closeMenu);
 
   const picker = document.getElementById("language-picker");
@@ -270,12 +274,12 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
       reveals.forEach((el) => revealObserver.observe(el));
       document.documentElement.classList.add("has-reveal");
     }
-    const links = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-reserve)')];
+    const links = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-reserve), a[data-section]')];
     const activeObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         links.forEach((link) => {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          const active = (link.dataset.section || link.getAttribute("href").slice(1)) === entry.target.id;
           link.classList.toggle("is-current", active);
           if (active) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
@@ -283,7 +287,7 @@ const pescaText = window.PescaI18n?.text || ((source, values = {}) =>
       });
     }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
     links.forEach((link) => {
-      const section = document.getElementById(link.getAttribute("href").slice(1));
+      const section = document.getElementById(link.dataset.section || link.getAttribute("href").slice(1));
       if (section) activeObserver.observe(section);
     });
   }

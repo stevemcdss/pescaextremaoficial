@@ -1,0 +1,7 @@
+# Endereços antigos das expedições e da equipe
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(areia-branca(-1)?|porto-do-mangue(-1)?|rio-pirangi|rio-piranji|destinos-1)/?$ /destinos/ [R=301,L,NC]
+  RewriteRule ^(barcos|nossa-equipe)/?$ /experiencia/ [R=301,L,NC]
+  RewriteRule ^galeria\.html$ /galeria/ [R=301,L,NC]
+</IfModule>
