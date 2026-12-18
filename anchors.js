@@ -60,7 +60,7 @@ function setupAnchorScrolling(header, closeMenu) {
     const initialAddress = location.href;
     window.addEventListener("load", () => {
       if (location.href !== initialAddress) return;
-      const animate = initial === "roteiros" && !reducedMotion.matches;
+      const animate = !reducedMotion.matches;
       centerTarget(section, animate ? "smooth" : "instant");
     }, { once: true });
   }
