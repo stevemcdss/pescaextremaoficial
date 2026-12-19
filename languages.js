@@ -33,7 +33,6 @@
     ["Destinos","Destinations","Destinos"],
     ["Pacotes","Packages","Paquetes"],
     ["Galeria","Gallery","Galería"],
-    ["Contato","Contact","Contacto"],
     ["Reserve sua pescaria ↗","Book your fishing trip ↗","Reserva tu salida de pesca ↗"],
     ["Vamos pescar","Let's go fishing","Vamos a pescar"],
     ["Idioma","Language","Idioma"],
