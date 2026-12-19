@@ -153,7 +153,13 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .strip-inner>span { display: flex; justify-content: center; align-items: center; gap: 11px; font-size: 11px; letter-spacing: .25px; color: #a2b7cb; }
 .strip-inner svg { width: 21px; height: 21px; fill: none; stroke: var(--sky); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Transição do Hero */
+/* Revela o fundo da página sem atenuar textos e botões. */
+.hero-media, .hero-shade, .hero::after {
+  --hero-fade: linear-gradient(to top, transparent, rgba(0,0,0,.1) 5%, rgba(0,0,0,.5) 13%, rgba(0,0,0,.9) 21%, black 26%);
+  -webkit-mask-image: var(--hero-fade);
+  mask-image: var(--hero-fade);
+}
+
 .hero::after {
   content: "";
   position: absolute;
