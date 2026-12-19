@@ -145,7 +145,6 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .hero-actions .text-link { font-size: 12px; }
 .hero-note { display: flex; align-items: center; gap: 9px; color: #a9bece; font-size: 10px; margin-top: 20px; line-height: 1.5; max-width: 330px; }
 .small-ring { width: 7px; height: 7px; flex-shrink: 0; border: 1px solid var(--accent); border-radius: 50%; }
-.hero-location { display: none; }
 .hero-explore { position: absolute; bottom: 35px; left: 0; display: flex; align-items: center; gap: 20px; font-size: 8px; letter-spacing: 2px; }
 .explore-arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; font-size: 16px; }
 .photo-disclosure { position: absolute; bottom: 12px; right: 14px; color: #9bb0c3; font-size: 8px; letter-spacing: .6px; }
@@ -181,49 +180,19 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
   color: var(--ink);
   font: 500 13px/1.4 var(--sans);
 }
-.trip-strip-inner, .trip-strip ul {
+.trip-strip-inner {
   display: flex;
   align-items: center;
-}
-.trip-strip-inner {
-  justify-content: space-between;
+  justify-content: flex-end;
   min-height: 54px;
   padding-block: 10px;
-  gap: 12px;
 }
-.trip-strip ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.trip-strip li + li::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin: 0 clamp(12px, 1.5vw, 24px);
-  vertical-align: middle;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.trip-strip strong {
-  color: var(--accent-hover);
-  font-size: 15px;
-}
-.trip-strip span {
-  color: #bdd1e4;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
+.trip-location { display: flex; align-items: center; gap: 10px; }
+.trip-location svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.trip-location strong { display: block; font-size: 10px; letter-spacing: 1.6px; }
+.trip-location small { display: block; font-size: 12px; color: #a9bece; }
 @media (max-width: 820px) {
-  .trip-strip-inner { flex-direction: column; gap: 8px; text-align: center; }
-  .trip-strip ul { width: 100%; justify-content: center; }
-  .trip-strip li { flex: 1; position: relative; font-size: 12px; }
-  .trip-strip strong { display: block; font-size: clamp(12px, 3.5vw, 15px); }
-  .trip-strip li + li::before { position: absolute; left: -2px; top: 45%; margin: 0; }
-  .trip-strip span { font-size: 9px; }
+  .trip-strip-inner { justify-content: center; }
 }
 
 .trajetoria-section {
@@ -651,10 +620,6 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
   .hero-description { max-width: 410px; font-size: 15px; }
   .hero .eyebrow { font-size: 10px; }
   .hero-copy { max-width: 660px; }
-  .hero-location { display: flex; align-items: center; gap: 10px; position: absolute; bottom: 45px; right: 0; }
-  .hero-location svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.2; }
-  .hero-location strong { font-size: 9px; letter-spacing: 1.6px; display: block; }
-  .hero-location small { display: block; font-size: 10px; margin-top: 4px; color: #a9bece; }
   .hero-explore { bottom: 43px; }
   .strip-inner { flex-direction: row; gap: 26px; justify-content: space-between; padding-block: 23px; }
   .strip-inner>span { font-size: 10px; gap: 8px; }
@@ -693,7 +658,6 @@ dialog::backdrop { background: rgba(7, 13, 22, 0.85); -webkit-backdrop-filter: b
   .hero-actions { margin-top: 31px; gap: 25px; }
   .hero-actions .button { font-size: 12px; padding: 16px 22px; }
   .hero-note { font-size: 10px; margin-top: 22px; }
-  .hero-location { bottom: 52px; }
   .hero-explore { bottom: 50px; }
   .strip-inner { justify-content: center; gap: 0; padding-block: 28px; }
   .strip-inner>span { font-size: 11px; flex: 1; gap: 12px; }
@@ -1630,7 +1594,6 @@ main,
   .nav-links .mobile-reserve { margin-top: 4px; }
   .hero { min-height: clamp(540px, 94svh, 850px); }
   .hero-inner { align-items: flex-end; padding: 265px 0 44px; }
-  .hero-location { display: none; }
   .hero--real-photo .hero-media :is(img,video) {
     inset: 70px 0 auto; height: 64%; object-position: 58% top !important;
     transform: none; filter: brightness(.92) contrast(1.04);
