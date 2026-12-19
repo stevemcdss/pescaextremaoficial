@@ -183,16 +183,65 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
 .trip-strip-inner {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: clamp(14px, 3vw, 46px);
   min-height: 54px;
   padding-block: 10px;
 }
+.trip-facts {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.trip-facts li, .trip-explore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.25;
+}
+.trip-facts li + li, .trip-explore {
+  border-left: 1px solid #ffffff30;
+  padding-left: clamp(14px, 3vw, 46px);
+}
+.trip-facts strong {
+  color: var(--accent-hover);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.trip-facts span { max-width: 13ch; text-wrap: balance; }
+.trip-explore { color: var(--ink); font-weight: 600; }
+.trip-explore svg {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.trip-explore:is(:hover, :focus-visible) { color: var(--accent-hover); }
 .trip-location { display: flex; align-items: center; gap: 10px; }
 .trip-location svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .trip-location strong { display: block; font-size: 10px; letter-spacing: 1.6px; }
 .trip-location small { display: block; font-size: 12px; color: #a9bece; }
-@media (max-width: 820px) {
-  .trip-strip-inner { justify-content: center; }
+@media (max-width: 1000px) {
+  .trip-strip-inner { flex-wrap: wrap; justify-content: space-around; gap: 12px; }
+  .trip-facts { flex-basis: 100%; }
+  .trip-facts li { flex: 1; justify-content: center; }
+  .trip-explore { border: 0; padding: 0; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .trip-facts li { flex-direction: column; justify-content: flex-start; gap: 4px; text-align: center; }
+  .trip-facts li + li { padding-left: 0; }
+  .trip-facts span { font-size: 12px; padding-inline: 3px; }
+  .trip-facts strong { font-size: clamp(13px, 4vw, 15px); }
+  .trip-location { gap: 5px; }
+  .trip-location small { font-size: 11px; }
 }
 
 .trajetoria-section {

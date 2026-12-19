@@ -4,6 +4,12 @@
   const language = requested === "en" || requested === "es" ? requested : "pt-BR";
   const column = language === "en" ? 1 : language === "es" ? 2 : 0;
   const entries = [
+    ["Ambientes de pesca","Fishing environments","Ambientes de pesca"],
+    ["3 a 5","3 to 5","3 a 5"],
+    ["Dias de experiência","Days of fishing","Días de experiencia"],
+    ["All inclusive","All inclusive","Todo incluido"],
+    ["Pacotes de pesca","Fishing packages","Paquetes de pesca"],
+    ["Explore","Explore","Explora"],
     ["Pesca","Fishing","Pesca"],
     ["com guia","with a guide","con guía"],
     ["Diárias","Day trips","Jornadas"],
