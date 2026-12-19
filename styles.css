@@ -210,8 +210,8 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
   line-height: 1;
   white-space: nowrap;
 }
-.trip-facts li:last-child strong { font-size: clamp(18px, 1.6vw, 23px); }
 .trip-facts span { max-width: 13ch; text-wrap: balance; font-weight: 600; }
+.trip-facts li:last-child span { max-width: none; white-space: nowrap; }
 .trip-location { padding-left: clamp(20px, 3vw, 48px); }
 .trip-location svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.2; }
 .trip-location strong { display: block; font-size: 11px; letter-spacing: 1.5px; }
@@ -221,11 +221,10 @@ h3 { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spaci
   .trip-location { border: 0; padding: 0; }
 }
 @media (max-width: 740px) {
-  .trip-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trip-facts { grid-template-columns: 1fr 1fr minmax(max-content, 1fr); }
   .trip-facts li { flex-direction: column; justify-content: flex-start; gap: 5px; text-align: center; }
   .trip-facts strong { line-height: 26px; }
-  .trip-facts li:last-child strong { font-size: clamp(13px, 4vw, 18px); }
-  .trip-facts span { font-size: 12px; padding-inline: 3px; }
+  .trip-facts span { font-size: clamp(10px, 3vw, 12px); padding-inline: 3px; }
 }
 
 .trajetoria-section {
