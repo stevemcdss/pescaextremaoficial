@@ -9,7 +9,6 @@
     ["Dias de experiência","Days of fishing","Días de experiencia"],
     ["All inclusive","All inclusive","Todo incluido"],
     ["Pacotes de pesca","Fishing packages","Paquetes de pesca"],
-    ["Explore","Explore","Explora"],
     ["Pesca","Fishing","Pesca"],
     ["com guia","with a guide","con guía"],
     ["Diárias","Day trips","Jornadas"],
